@@ -1,0 +1,265 @@
+<title>Carte Douae Badri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --page-bg: #EFEDE6;
+    --page-bg-2: #E4E1D8;
+    --page-ink: #22201B;
+    --page-ink-soft: #625E52;
+    --page-line: #D4D0C4;
+    --page-surface: #FFFFFF;
+    --sans: "JetBrains Mono", "Cascadia Code", "SF Mono", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --page-bg: #16140F;
+      --page-bg-2: #1D1A14;
+      --page-ink: #EDEAE1;
+      --page-ink-soft: #A7A192;
+      --page-line: #343026;
+      --page-surface: #211E17;
+    }
+  }
+  :root[data-theme="dark"]{
+    --page-bg: #16140F;
+    --page-bg-2: #1D1A14;
+    --page-ink: #EDEAE1;
+    --page-ink-soft: #A7A192;
+    --page-line: #343026;
+    --page-surface: #211E17;
+  }
+
+  /* ---- fixed brand constants: the card is a printed object, its own
+     colors stay constant regardless of viewer theme ---- */
+  :root{
+    --ink: #14181F;
+    --ink-2: #1C212B;
+    --paper: #FBFAF7;
+    --brass: #7A1F32;
+    --brass-deep: #5A1626;
+    --brass-light: #D9748A;
+    --teal: #1B7A70;
+    --line-on-dark: rgba(251,250,247,0.16);
+    --line-on-light: #DCD6C8;
+    --off-white: #F3F1EA;
+    --ink-soft-on-light: #57544A;
+    --serif: "Fraunces", Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --mono: "JetBrains Mono", "Cascadia Code", "SF Mono", Consolas, monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{-webkit-font-smoothing:antialiased;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, var(--page-bg-2), transparent),
+      var(--page-bg);
+    color:var(--page-ink);
+    font-family:var(--sans);
+    padding:56px 24px 90px;
+    overflow-x:hidden;
+  }
+
+  .masthead{max-width:920px;margin:0 auto 44px;}
+  .masthead .kicker{
+    font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--brass-deep);display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  }
+  .masthead .kicker::before{content:"";width:22px;height:1px;background:var(--brass);display:inline-block;}
+  .masthead h1{
+    font-family:var(--serif);font-weight:500;font-size:clamp(1.7rem,3.4vw,2.4rem);
+    margin:0 0 10px;color:var(--page-ink);text-wrap:balance;
+  }
+  .masthead p{margin:0;color:var(--page-ink-soft);font-size:0.85rem;line-height:1.7;max-width:62ch;}
+
+  .stage{
+    max-width:920px;margin:0 auto;
+    display:flex;flex-wrap:wrap;gap:44px;align-items:flex-start;justify-content:center;
+    padding:8px 0 40px;
+  }
+
+  /* ============ CARD ============ */
+  .card-slot{display:flex;flex-direction:column;align-items:center;gap:14px;}
+  .card-slot .tag{
+    font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--page-ink-soft);
+  }
+  /* Card is fixed at 85mm x 55mm physical size, rendered at a comfortable
+     on-screen px scale (1mm ≈ 3.55px) while keeping print CSS in true mm. */
+  .card{
+    width: 301.75px;  /* 85mm */
+    height: 195.25px; /* 55mm */
+    position:relative;
+    border-radius:3px;
+    box-shadow:0 30px 60px -28px rgba(20,20,15,0.45), 0 2px 0 rgba(0,0,0,0.05);
+    transition:transform .5s cubic-bezier(.2,.7,.2,1);
+    overflow:hidden;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .card-slot:hover .card{transform:translateY(-4px) rotate(-0.6deg);}
+    .card-slot:nth-child(2):hover .card{transform:translateY(-4px) rotate(0.6deg);}
+  }
+
+  .corner{position:absolute;width:11px;height:11px;pointer-events:none;}
+  .corner.tl{top:9px;left:9px;border-top:1.4px solid var(--brass);border-left:1.4px solid var(--brass);}
+  .corner.tr{top:9px;right:9px;border-top:1.4px solid var(--brass);border-right:1.4px solid var(--brass);}
+  .corner.bl{bottom:9px;left:9px;border-bottom:1.4px solid var(--brass);border-left:1.4px solid var(--brass);}
+  .corner.br{bottom:9px;right:9px;border-bottom:1.4px solid var(--brass);border-right:1.4px solid var(--brass);}
+
+  /* ---- FRONT ---- */
+  .front{
+    background:
+      radial-gradient(180% 140% at 100% 0%, #1F2531 0%, var(--ink) 55%),
+      var(--ink);
+    color:var(--off-white);
+    padding:20px 22px;
+    display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .front-top{display:flex;align-items:flex-start;justify-content:space-between;}
+  .mark{
+    width:26px;height:26px;border-radius:50%;border:1px solid var(--brass);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:0.72rem;color:var(--brass-light);
+    flex:none;
+  }
+  .front-loc{
+    font-size:0.5rem;letter-spacing:0.1em;text-transform:uppercase;color:#8B93A6;text-align:right;
+  }
+  .front-id{margin-top:14px;}
+  .front-id .name{
+    font-family:var(--serif);font-weight:500;font-size:1.5rem;line-height:1.05;color:var(--off-white);
+    margin:0 0 6px;
+  }
+  .front-id .role{
+    font-size:0.52rem;letter-spacing:0.09em;text-transform:uppercase;color:var(--brass-light);
+    margin:0;
+  }
+  .tagline{
+    font-family:var(--serif);font-style:italic;font-weight:500;
+    font-size:0.66rem;line-height:1.35;color:var(--brass-light);opacity:0.92;
+    margin:8px 0 0;letter-spacing:0.01em;max-width:34ch;
+  }
+  .front-rule{height:1px;background:var(--line-on-dark);margin:12px 0 10px;}
+  .front-strip{
+    display:flex;gap:10px;font-size:0.44rem;letter-spacing:0.08em;text-transform:uppercase;
+    color:#6A7182;white-space:nowrap;overflow:hidden;
+  }
+  .front-strip span:not(:last-child)::after{content:"·";margin-left:10px;color:#3A4155;}
+
+  /* ---- BACK ---- */
+  .back{
+    background:var(--paper);
+    color:var(--ink);
+    padding:18px 20px;
+    display:grid;grid-template-columns:1fr auto;gap:16px;
+  }
+  .contact-col{display:flex;flex-direction:column;justify-content:center;gap:8px;}
+  .contact-row{display:flex;flex-direction:column;gap:1px;padding:5px 0;border-bottom:1px solid var(--line-on-light);}
+  .contact-row:last-child{border-bottom:none;}
+  .contact-row .label{
+    font-size:0.44rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--brass-deep);
+  }
+  .contact-row .value{font-size:0.62rem;color:var(--ink);letter-spacing:0.01em;}
+
+  .qr-col{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;}
+  .qr-frame{
+    position:relative;width:76px;height:76px;padding:5px;background:#fff;
+  }
+  .qr-frame img{width:100%;height:100%;display:block;image-rendering:pixelated;}
+  .qr-frame .corner{width:8px;height:8px;}
+  .qr-frame .corner.tl{top:0;left:0;}
+  .qr-frame .corner.tr{top:0;right:0;}
+  .qr-frame .corner.bl{bottom:0;left:0;}
+  .qr-frame .corner.br{bottom:0;right:0;}
+  .qr-caption{font-size:0.42rem;letter-spacing:0.09em;text-transform:uppercase;color:var(--ink-soft-on-light);text-align:center;}
+
+  /* ============ ACTIONS / INSTRUCTIONS ============ */
+  .panel{
+    max-width:920px;margin:0 auto;
+    background:var(--page-surface);
+    border:1px solid var(--page-line);
+    border-radius:10px;
+    padding:22px 26px;
+    display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;
+  }
+  .panel-copy{max-width:52ch;}
+  .panel-copy h2{
+    font-family:var(--serif);font-weight:500;font-size:1.05rem;margin:0 0 6px;color:var(--page-ink);
+  }
+  .panel-copy p{margin:0;font-size:0.78rem;line-height:1.6;color:var(--page-ink-soft);}
+  .print-btn{
+    font-family:var(--mono);font-size:0.72rem;letter-spacing:0.05em;text-transform:uppercase;
+    background:var(--ink);color:var(--off-white);border:1px solid var(--ink);
+    padding:12px 20px;border-radius:6px;cursor:pointer;flex:none;
+    transition:background .15s ease,color .15s ease;
+  }
+  .print-btn:hover{background:var(--brass);border-color:var(--brass);color:#14181F;}
+  .print-btn:focus-visible{outline:2px solid var(--brass);outline-offset:2px;}
+
+  @media print{
+    body{padding:0;background:#fff;}
+    .masthead,.panel,.tag{display:none !important;}
+    .stage{gap:0;max-width:none;padding:0;}
+    .card-slot{gap:0;}
+    .card{box-shadow:none;border-radius:0;transform:none !important;}
+    .card, .card-slot{page-break-after:always;}
+    @page{size:85mm 55mm;margin:0;}
+  }
+</style>
+
+<header class="masthead">
+  <p class="kicker">Identité professionnelle</p>
+  <h1>Carte de visite — Douae Badri</h1>
+  <p>Format standard 85 × 55&nbsp;mm, recto identité / verso contact + QR vers le portfolio. Reprend la charte du site (encre, bordeaux, ligne de comptoir) pour rester cohérente sur tous vos supports de candidature.</p>
+</header>
+
+<div class="stage">
+  <div class="card-slot">
+    <span class="tag">Recto</span>
+    <div class="card front">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <div class="front-top">
+        <span class="mark">DB</span>
+        <span class="front-loc">Mohammedia<br>Maroc</span>
+      </div>
+      <div class="front-id">
+        <p class="name">Douae Badri</p>
+        <p class="role">Data Analyst · Data Scientist</p>
+        <p class="tagline">Donner du sens à la donnée.</p>
+        <div class="front-rule"></div>
+        <div class="front-strip">
+          <span>Power BI</span><span>DAX</span><span>Python</span><span>ETL</span><span>ML</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-slot">
+    <span class="tag">Verso</span>
+    <div class="card back">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <div class="contact-col">
+        <div class="contact-row"><span class="label">Email</span><span class="value">douaebadri04@gmail.com</span></div>
+        <div class="contact-row"><span class="label">Téléphone</span><span class="value">+212 663 206 795</span></div>
+        <div class="contact-row"><span class="label">LinkedIn</span><span class="value">Douae Badri</span></div>
+      </div>
+      <div class="qr-col">
+        <div class="qr-frame">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATYAAAE2AQAAAADDx4MEAAACd0lEQVR4nO1aUWrDMAx9cgL7dGAHyFGcG+xIYzeLj7IDDJLPQoKGJGdtIYz+1E1d6yM4iaC1FenpPZsYt9jqbnIDqt++3bou4PFi1Eh0GmbmBYCXi5pf6jrv2x3WxfNFAJgneTy3NtJXErIaj327x7qsRNQBCN9E6bFfQIMMItmzGo99u+e6xK5hGrCS5ceY63f/M/fCfmErWkQ9S2QO9v9ewa9VAJeiJXdry5jf9bZF7H4kRo/9f+71/GYSa6VeSdHqT6QjrVf6SjLlCeZRhB+sg7I2yjMjpIbq8gVz7XezxS12K9EgSfKpra7iuaZGl5Bduq+jf1euEL8WmN8YsWeQ4Yean0AaCuUk8ePw83CF+MGqlFFB3kaj1qupkfK1aON19Hm4QvxwpuEIEgBrt/w1nFS9JGd+LBcJYSwwWGpojDRaNT8y8g8IdDQL4tAk6Ii9SokKJ0tL8D9Hz3NXkF8jNemkNAM0nKUSBfrueeZRgh+usHsDDOZlK2QGIrVeZYtbUNbhT8I6VuJR+IdlheSHNL33+d3bzL2ifrVYVxWNCDZMYVoTkoSpq3p7Xn7ei2Cl2xxeVN2Z5FazQvh56r6O/l25Qvxwph6JD247t5umpUSx4kdmPjgZzUij8XpjvcYj8/459BJJAHyTTxJJN2Xx8HnuijxfgtTlsvVcCh0mYh19Hq7I8yVsDS4NdtRH5SyAv2p+5NWvkPTdv6BgU7JS5ar58YA8itsurRp9qtw7v9XzV4+qa7PguZJ0fyL+ElExsBL3Z6i7xZ0vCbwSjJpDU4PAkYyuH30ersT+yguwS2ulyqIGJe2EVPzIFA+q59t37VH58QsH+5vxqGAjlwAAAABJRU5ErkJggg==" alt="QR code vers le portfolio">
+        </div>
+        <span class="qr-caption">Scan → Portfolio</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-copy">
+    <h2>Prête à imprimer</h2>
+    <p>Le bouton lance l'impression au format exact 85 × 55&nbsp;mm (recto puis verso, une carte par page). Choisissez « Taille réelle » / 100&nbsp;% dans les options d'impression, sans marges, sur un papier cartonné 300–350&nbsp;g pour un rendu pro.</p>
+  </div>
+  <button class="print-btn" onclick="window.print()">Imprimer la carte</button>
+</div>
